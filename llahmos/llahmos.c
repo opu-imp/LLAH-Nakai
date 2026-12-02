@@ -109,6 +109,10 @@ int main( int argc, char *argv[] )
 
 	DrawCor( ps, num, img_size, res, reg_pss[res], reg_nums[res], reg_sizes[res], pcor, pcornum );
 	// 最小対応点数以上なら、射影変換パラメータを計算
+	if ( pcornum < kMinPointsToCalcParam ) {
+		fprintf( stderr, "Error: too few corresponding points (%d, at least %d needed)\n", pcornum, kMinPointsToCalcParam );
+		return 1;
+	}
 	start = GetProcTimeMiliSec();
 	CalcProjParamTop( ps, reg_pss[res], pcor, pcornum, &param, PROJ_NORMAL, PARAM_RANSAC );
 	CalcProjParamTop( ps, reg_pss[res], pcor, pcornum, &param_rev, PROJ_REVERSE, PARAM_RANSAC );
