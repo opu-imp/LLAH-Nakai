@@ -48,7 +48,10 @@ int GetBasename( char *path, int len, char *basename )
 	
 	basename[0] = '\0';
 	for ( i = 0, last_slash = -1, first_dot = -1; i < len && path[i] != '\0'; i++ ) {
-		if ( path[i] == '/' )	last_slash = i;
+		if ( path[i] == '/' ) {
+			last_slash = i;
+			first_dot = -1;	// デリミタの前のドットは無効化する
+		}
 		if ( path[i] == '.' && first_dot < 0 )	first_dot = i;
 	}
 	// lenまで終端文字が見つからなかった場合
