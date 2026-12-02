@@ -28,6 +28,8 @@ int AddDataHist( strHist *hist, double dat )
 	if ( dat < hist->min || dat > hist->max )
 		return 0;
 	idx = (int)((dat - hist->min) / ((hist->max - hist->min) / hist->size));
+	if ( idx >= hist->size )	// ãŒÀ‚¿‚å‚¤‚Ç‚Ì’l‚ÍÅŒã‚Ìbin‚ÌŠO‚É‚È‚é‚Ì‚Å”‚¦‚È‚¢
+		return 0;
 	hist->bin[idx]++;
 	if ( hist->bin[idx] > hist->max_freq )
 		hist->max_freq++;

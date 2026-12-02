@@ -143,8 +143,15 @@ int InitAnnex( int argc, char *argv[], int *clcptr )
 				eTransMode = AFFINE;
 				break;
 			case 'o':	// 出力ディレクトリの設定
+				if ( strlen( optarg ) >= kMaxPathLen ) {
+					fprintf( stderr, "Error: -o path is too long\n" );
+					return 0;
+				}
 				strcpy( eOutPutDir, optarg );
-				AddSlash( eOutPutDir, kMaxPathLen );
+				if ( !AddSlash( eOutPutDir, kMaxPathLen ) ) {	// 末尾に/を足す余地がない
+					fprintf( stderr, "Error: -o path is too long\n" );
+					return 0;
+				}
 				break;
 			case 'z':	// mainで縮小する際の倍率（元画像）
 				eResizeMainOrig = atof( optarg );
@@ -165,6 +172,10 @@ int InitAnnex( int argc, char *argv[], int *clcptr )
 				eDilMaskIter = atoi( optarg );
 				break;
 			case 'P':	// 不変量の離散化テーブルを作成するコマンドacr2のパス
+				if ( strlen( optarg ) >= kMaxPathLen ) {
+					fprintf( stderr, "Error: -P path is too long\n" );
+					return 0;
+				}
 				strcpy( eAcr2Path, optarg );
 				break;
 			case 'L':	// 特徴点抽出時に縮小する際の倍率
